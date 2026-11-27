@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import api from '@/services/api';
 import { getApiErrorMessage } from '@/utils/apiError';
+import { LOCATION_TYPE_BADGE_COLORS } from '@/constants/locationTypes';
 import { Search, MapPin, ChevronDown, Loader2, X } from 'lucide-react';
 
 interface LocationNode {
@@ -61,15 +62,6 @@ const TYPE_ICONS: Record<string, string> = {
   shelf: '\u{1F4DA}',
   level: '\u{21B3}',
   slot: '\u{1F4CD}',
-};
-
-const TYPE_BADGE_COLORS: Record<string, string> = {
-  warehouse: 'badge-purple',
-  zone: 'badge-blue',
-  rack: 'badge-yellow',
-  shelf: 'badge-green',
-  level: 'badge-green',
-  slot: 'badge-gray',
 };
 
 function flattenTree(nodes: LocationNode[], excludeTypes: string[], excludeIds: string[]): FlatLocation[] {
@@ -331,7 +323,7 @@ export default function LocationPicker({
                 {getParentPath(loc.fullPath) || loc.fullPath}
               </span>
             </span>
-            <span className={`flex-shrink-0 ${TYPE_BADGE_COLORS[loc.type] || 'badge-gray'} text-xs`}>
+            <span className={`flex-shrink-0 ${LOCATION_TYPE_BADGE_COLORS[loc.type] || 'badge-gray'} text-xs`}>
               {t(TYPE_LABEL_KEYS[loc.type] || loc.type)}
             </span>
           </button>

@@ -1,5 +1,6 @@
 import { prisma } from '../../config/database';
 import { findAvailableLocations } from './location-capacity';
+import { sortLocationTree } from './location-order';
 
 export class LocationService {
   private compactUpdateData(data: Record<string, unknown>) {
@@ -59,6 +60,8 @@ export class LocationService {
         roots.push(node);
       }
     }
+
+    sortLocationTree(roots);
 
     // Aggregate counts from children to parents
     function aggregateCounts(node: any): number {

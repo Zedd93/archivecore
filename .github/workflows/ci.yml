@@ -136,6 +136,9 @@ jobs:
       - name: Verify location capacity suggestions
         run: npm run test:location-capacity
 
+      - name: Verify natural location tree order
+        run: npm run test:location-tree-order
+
       - name: Verify archive health checks
         run: npm run test:storage-health
 

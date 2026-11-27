@@ -8,6 +8,7 @@ import Modal from '@/components/ui/Modal';
 import LocationPicker from '@/components/ui/LocationPicker';
 import { useAuth } from '@/contexts/AuthContext';
 import { getApiErrorMessage } from '@/utils/apiError';
+import { LOCATION_TYPE_BADGE_COLORS } from '@/constants/locationTypes';
 import { MapPin, ChevronRight, ChevronDown, Box, Plus, Loader2, Pencil, Copy } from 'lucide-react';
 
 interface LocationNode {
@@ -143,7 +144,7 @@ function LocationTreeNode({
           <div className="flex items-center gap-2">
             <span className="font-mono text-sm font-medium text-primary-700">{node.code}</span>
             <span className="text-sm text-gray-700">{node.name}</span>
-            <span className="badge-gray text-xs">{t(TYPE_LABEL_KEYS[node.type])}</span>
+            <span className={`${LOCATION_TYPE_BADGE_COLORS[node.type] || 'badge-gray'} text-xs`}>{t(TYPE_LABEL_KEYS[node.type])}</span>
             {node.type === 'warehouse' && node.isBillableStorage && (
               <span className="badge-green text-xs">{t('locations.billableBadge')}</span>
             )}
