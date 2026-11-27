@@ -155,6 +155,8 @@ jobs:
         run: npm run test:semantic-metadata-pilot && npm run test:semantic-metadata-evaluation && npm run test:smoke-pgvector-staging && npm run test:semantic-access && npm run test:semantic-index-staging && npm run test:reconcile-semantic-staging && npm run test:semantic-pilot-api && npm run test:smoke-semantic-pilot
       - name: Verify transfer-list missing-date reconciliation
         run: npm run test:transfer-list-date-reconciliation
+      - name: Verify guarded erroneous-list purge
+        run: npm run test:purge-smpoli-szo-0003
 
       - name: Verify versioned JRWA imports
         run: npm run test:jrwa-versions
